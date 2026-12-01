@@ -242,6 +242,27 @@
         .metrics { grid-template-columns: repeat(2, 1fr); }
       }
 
+      /* ---------- Estadía context card ---------- */
+      .ctx {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 1.1rem;
+        padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow);
+      }
+      .ctx h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+      .ctx > p { color: var(--muted); max-width: 46rem; }
+      .ctx > p strong { color: var(--ink); }
+      .ctx-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
+      .ctx-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem 1.8rem; margin-top: 1.5rem; }
+      .ctx-facts h4 {
+        font-family: "JetBrains Mono", monospace; font-size: 0.82rem; font-weight: 600;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.4rem;
+      }
+      .ctx-facts p { color: var(--muted); font-size: 0.98rem; }
+      .ctx-facts p strong { color: var(--ink); }
+      @media (max-width: 52rem) {
+        .ctx { padding: 1.6rem 1.25rem; }
+        .ctx-facts { grid-template-columns: 1fr; }
+      }
+
       /* ---------- Mini projects ---------- */
       .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 0.4rem; }
       .mini-card { background: var(--surface); border: 1px solid var(--line); border-radius: 0.9rem; padding: 1.5rem 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; }
@@ -311,7 +332,7 @@
         <a class="brand" href="#inicio">Alexis Gutiérrez<span>.</span></a>
         <div class="navlinks">
           <a href="#proyectos">Proyectos</a>
-          <a href="#caso" class="hide-sm">Caso de estudio</a>
+          <a href="#caso" class="hide-sm">Casos de estudio</a>
           <a href="#trayectoria">Trayectoria</a>
           <a href="#habilidades" class="hide-sm">Habilidades</a>
           <a href="#contacto">Contacto</a>
@@ -583,8 +604,188 @@
       </section>
 
       <section id="caso" aria-labelledby="h-caso">
-        <div class="sec-head"><span class="sec-num">02</span><h2 id="h-caso">Caso de estudio</h2></div>
-        <p class="sec-intro">Un proyecto contado como lo contaría en una propuesta: el problema, la solución y cómo se comprobó que funcionaba.</p>
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="h-caso">Casos de estudio</h2></div>
+        <p class="sec-intro">Las entregas de mi Estadía en EasyReq, contadas como en una propuesta: el problema, la solución y el resultado, con los datos de mi informe técnico final.</p>
+
+        <div class="ctx">
+          <p class="sec-num mono">Estadía profesional · UABC</p>
+          <h3>El contexto: seis entregas sobre EasyReq</h3>
+          <p>Mi Estadía en la <strong>UABC</strong>, del <strong>10 de agosto al 30 de octubre de 2026</strong> (<strong>600 horas</strong>), fue sobre <strong>EasyReq</strong>: una plataforma web para crear y evaluar requerimientos de software con IA, publicada en <a href="https://easy-req.web.app" target="_blank" rel="noopener">easy-req.web.app</a>. Las seis tareas de abajo —KAN-17, KAN-18, KAN-27, KAN-40, KAN-50 y KAN-59— son las entregas documentadas en mi informe técnico final de Estadía.</p>
+          <div class="ctx-tags" aria-label="Tecnologías de EasyReq">
+            <span class="tag">Next.js 16</span>
+            <span class="tag">React 19</span>
+            <span class="tag">TypeScript 5 estricto</span>
+            <span class="tag">Firebase · Auth, Firestore y Hosting</span>
+            <span class="tag">Cloudflare Workers + D1</span>
+            <span class="tag">Gemini 3.5 Flash Lite</span>
+            <span class="tag">gemini-embedding-001</span>
+            <span class="tag">Tailwind 4</span>
+          </div>
+          <div class="ctx-facts">
+            <div>
+              <h4>Verificación global</h4>
+              <p><strong>12 suites y 141 casos Vitest en verde</strong>, junto con <strong>tsc --noEmit</strong>, ESLint y SonarQubeCloud. La plataforma alcanzó el nivel de madurez <strong>TRL 6</strong>.</p>
+            </div>
+            <div>
+              <h4>Normas aplicadas</h4>
+              <p>ISO/IEC/IEEE 29148:2018 (requerimientos), ISO/IEC 25010:2023 (calidad) e ISO/IEC 27001:2022 (seguridad).</p>
+            </div>
+            <div>
+              <h4>Costo operativo</h4>
+              <p><strong>$0</strong>: toda la infraestructura corre sobre planes gratuitos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case">
+          <p class="sec-num mono">EasyReq · KAN-17 · 30 de septiembre de 2026</p>
+          <h3>Inmovilizar los catálogos de patrones y modelos</h3>
+          <p class="case-sub">Los catálogos que definen cómo se redactan y evalúan los requerimientos son la base del sistema: no deberían cambiar por accidente ni desde cualquier cuenta con sesión iniciada.</p>
+          <div class="case-grid">
+            <div>
+              <h4>El problema</h4>
+              <p>Cualquier usuario autenticado podía editar o borrar un patrón de redacción de los catálogos de patrones y modelos. No había ninguna barrera entre una cuenta común y el contenido del que dependen los demás.</p>
+            </div>
+            <div>
+              <h4>La solución</h4>
+              <ul>
+                <li>Nueva función <strong>puedeEditarCatalogos()</strong> en firestore.rules que niega la edición y el borrado de los catálogos.</li>
+                <li>La misma regla espejada en <strong>lib/permisos.ts</strong>, para que la lógica de permisos coincida en servidor y cliente.</li>
+                <li>La interfaz dejó de ofrecer las acciones de editar y eliminar, <strong>sin borrar la implementación</strong>: el código sigue ahí, bloqueado por las reglas.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>El resultado</h4>
+              <p>Los catálogos quedaron inmovilizados a nivel de reglas de Firestore: aunque alguien fuerce la petición, el servidor la rechaza. El cambio se entregó en un solo commit enfocado, revisado en el pull request #3.</p>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>+125 / −20</b><span>líneas modificadas en el cambio</span></div>
+            <div class="metric"><b>6</b><span>archivos tocados</span></div>
+            <div class="metric"><b>7f20c60</b><span>commit del cambio</span></div>
+            <div class="metric"><b>PR #3</b><span>pull request en JavSalL/EasyReq</span></div>
+          </div>
+        </div>
+
+        <div class="case">
+          <p class="sec-num mono">EasyReq · KAN-18 · 4–5 de octubre de 2026</p>
+          <h3>Flujo de aprobación de requerimientos</h3>
+          <p class="case-sub">Que un requerimiento exista no significa que el equipo lo haya aceptado. Esta tarea creó el paso formal de aprobación, con un único responsable por equipo.</p>
+          <div class="case-grid">
+            <div>
+              <h4>El problema</h4>
+              <p>Los requerimientos entraban al sistema sin un control de aprobación: no había un estado inicial vigilado, ni la garantía de que solo el líder del equipo pudiera aceptarlos o rechazarlos, ni registro de quién había decidido.</p>
+            </div>
+            <div>
+              <h4>La solución</h4>
+              <ul>
+                <li>Todo requerimiento nace en estado <strong>«Pendiente de aprobación»</strong> y solo el líder de su equipo lo aprueba o rechaza.</li>
+                <li>Validación en el backend con <strong>isValidRequerimientoCreate</strong> y nuevo campo <strong>id_equipo</strong> en cada requerimiento.</li>
+                <li>Cada aprobación queda registrada con <strong>aprobador y fecha</strong>; los estados y las modalidades funcionan como <strong>listas blancas</strong>.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>El resultado</h4>
+              <p>El flujo quedó activo y auditable. La revisión destapó además un defecto silencioso: el lector <strong>getRequerimientos()</strong> no copiaba el campo id_equipo, así que el flujo estaba apagado <strong>sin mostrar ningún error</strong>; se corrigió en el commit eb5f63c.</p>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>+988 / −184</b><span>líneas en el commit principal (1d0afee)</span></div>
+            <div class="metric"><b>9</b><span>archivos en ese commit</span></div>
+            <div class="metric"><b>3</b><span>commits: 1d0afee, eb5f63c y e3d9f95</span></div>
+            <div class="metric"><b>PR #7</b><span>pull request en JavSalL/EasyReq</span></div>
+          </div>
+        </div>
+
+        <div class="case">
+          <p class="sec-num mono">EasyReq · KAN-27 · 19–25 de octubre de 2026</p>
+          <h3>Comentarios por requerimiento</h3>
+          <p class="case-sub">Cada requerimiento ganó su propio hilo de conversación, con permisos por proyecto y sin forma de dejar restos al borrar.</p>
+          <div class="case-grid">
+            <div>
+              <h4>El problema</h4>
+              <p>Los requerimientos no tenían un espacio de discusión propio dentro de la plataforma: nada registraba quién comentó qué y cuándo, ni controlaba quién podía participar en la conversación.</p>
+            </div>
+            <div>
+              <h4>La solución</h4>
+              <ul>
+                <li>Hilo en <strong>orden cronológico</strong>, con autor y fechas, guardado en la subcolección <strong>requerimiento/{id}/comentario</strong>.</li>
+                <li>Permisos por <strong>pertenencia al proyecto</strong> y contador <strong>total_comentarios</strong> siempre consistente.</li>
+                <li>Borrado en <strong>dos fases</strong>, para no dejar hilos huérfanos al eliminar un requerimiento.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>El resultado</h4>
+              <p>El servicio quedó cubierto por <strong>26 casos de prueba</strong> y los permisos por <strong>5 más</strong>, con las reglas validadas en el <strong>emulador de Firestore</strong>. Esa validación destapó un defecto heredado de KAN-18 —el estado «Devuelto» frente a «Rechazado»— que se corrigió en el commit 08102df.</p>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>31</b><span>casos de prueba: 26 del servicio y 5 de permisos</span></div>
+            <div class="metric"><b>3</b><span>commits: 9400470, 294d0e9 y 3759741</span></div>
+            <div class="metric"><b>08102df</b><span>corrección del defecto destapado al validar</span></div>
+            <div class="metric"><b>PR #13</b><span>pull request en JavSalL/EasyReq</span></div>
+          </div>
+        </div>
+
+        <div class="case">
+          <p class="sec-num mono">EasyReq · KAN-40 · 21 de octubre de 2026</p>
+          <h3>Generación iterativa de requerimientos con IA</h3>
+          <p class="case-sub">En lugar de pedirle a la IA una lista única, el sistema trabaja por rondas sobre un mapa de áreas, descarta duplicados y se detiene con topes duros de consumo.</p>
+          <div class="case-grid">
+            <div>
+              <h4>El problema</h4>
+              <p>Generar requerimientos con IA en una sola pasada deja huecos: se repiten ideas, faltan áreas del dominio y nadie controla cuántas llamadas se hacen a un servicio que, aunque corre en plan gratuito, tiene límites.</p>
+            </div>
+            <div>
+              <h4>La solución</h4>
+              <ul>
+                <li>Mapa editable de hasta <strong>20 áreas</strong> y generación en lotes de <strong>15–25 propuestas</strong>, con hasta <strong>3 rondas de cobertura</strong>.</li>
+                <li>Doble detección de duplicados: <strong>léxicos</strong>, por trigramas, y <strong>semánticos</strong>, por embeddings con coseno ≥ 0,9.</li>
+                <li>Un <strong>Worker de Cloudflare con 4 rutas</strong> orquesta el trabajo, registrado como job en <strong>D1</strong>; cada propuesta lleva módulo, origen (explícito o inferido) y prioridad <strong>MoSCoW</strong>.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>El resultado</h4>
+              <p>El consumo quedó acotado por diseño: máximo <strong>60 llamadas a Gemini</strong> y <strong>400 propuestas</strong> por trabajo, con <strong>3 corridas al día</strong>. Todo el flujo se puede verificar sin red con <strong>scripts/probar-ia.mts --offline</strong>.</p>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>60</b><span>llamadas a Gemini como máximo por trabajo</span></div>
+            <div class="metric"><b>400</b><span>propuestas como tope por trabajo</span></div>
+            <div class="metric"><b>≥ 0,9</b><span>similitud de coseno para marcar duplicado semántico</span></div>
+            <div class="metric"><b>PR #11</b><span>con ajuste posterior en el PR #12 (2b08894)</span></div>
+          </div>
+        </div>
+
+        <div class="case">
+          <p class="sec-num mono">EasyReq · KAN-50 · 25 de octubre de 2026</p>
+          <h3>Selección masiva y registro selectivo de propuestas</h3>
+          <p class="case-sub">La pareja de KAN-40: si la IA propone cientos de requerimientos, el equipo necesita elegir en bloque y registrar solo lo elegido.</p>
+          <div class="case-grid">
+            <div>
+              <h4>El problema</h4>
+              <p>Revisar las propuestas generadas una por una —y perder la selección al cambiar un filtro— hacía el registro lento y frágil: era fácil registrar de más, de menos o dos veces.</p>
+            </div>
+            <div>
+              <h4>La solución</h4>
+              <ul>
+                <li>La selección vive <strong>en cada propuesta</strong> y sobrevive a los filtros; acciones «Aprobar todos» y «Seleccionar filtrados», con contador de seleccionadas sobre el total.</li>
+                <li>Registro con <strong>confirmación</strong>, validación de permisos y <strong>guarda contra doble envío</strong>; solo se registran las propuestas seleccionadas que tienen texto.</li>
+                <li>La lógica vive en funciones puras en <strong>lib/seleccion-propuestas.ts</strong>, probadas al margen de la interfaz.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>El resultado</h4>
+              <p>El flujo de revisión y registro quedó cubierto por dos suites dedicadas, de <strong>5 y 6 casos</strong>, y se entregó en un único commit revisado en el pull request #14.</p>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>5 + 6</b><span>casos en las dos suites de la selección</span></div>
+            <div class="metric"><b>2</b><span>acciones masivas: «Aprobar todos» y «Seleccionar filtrados»</span></div>
+            <div class="metric"><b>eca6ef9</b><span>commit del cambio</span></div>
+            <div class="metric"><b>PR #14</b><span>pull request en JavSalL/EasyReq</span></div>
+          </div>
+        </div>
 
         <div class="case">
           <p class="sec-num mono">EasyReq · KAN-59</p>
